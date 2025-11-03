@@ -1,4 +1,4 @@
-# � Churn Prediction System
+#  Churn Prediction System
 
 A machine learning web application that predicts customer churn probability using Logistic Regression.
 
@@ -10,7 +10,7 @@ source .venv/bin/activate
 python predict.py
 
 # Open browser
-# → http://localhost:9696
+ → http://localhost:9696
 ```
 
 ## 📋 Features
@@ -21,16 +21,6 @@ python predict.py
 - **Risk Assessment** - Color-coded indicators (🟢 Low / 🟡 Medium / 🔴 High)
 - **Recommendations** - Actionable insights based on predictions
 
-## 📁 Project Structure
-
-```
-churn-prediction/
-├── predict.py              # Flask web app
-├── model_C=1.0.bin        # Trained ML model
-├── templates/index.html    # Web UI
-├── static/style.css        # Styling
-├── static/script.js        # JavaScript
-└── requirements.txt        # Dependencies
 ```
 
 ## 🎯 Input Fields
