@@ -2,14 +2,14 @@
 
 A machine learning web application that predicts customer churn probability using Logistic Regression.
 
-## 🚀 Quick Start
+# 🚀 Quick Start
 
 
-# Activate virtual environment & run
-source .venv/bin/activate
+## Activate virtual environment & run
+source .venv/bin/activate <br>
 python predict.py
 
-# Open browser
+## Open browser
  → http://localhost:9696
 ```
 
@@ -39,7 +39,7 @@ python predict.py
 }
 ```
 
-## � Tech Stack
+##  Tech Stack
 
 - **Backend**: Flask (Python)
 - **Frontend**: HTML5 + CSS3 + Vanilla JavaScript
