@@ -4,8 +4,8 @@ A machine learning web application that predicts customer churn probability usin
 
 # 🚀 Quick Start
 
-
-## Activate virtual environment & run
+## Create and activate virtual environment & run
+python3 -m venv venv<br>
 source .venv/bin/activate <br>
 python predict.py
 
