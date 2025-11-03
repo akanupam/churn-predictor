@@ -4,9 +4,6 @@ A machine learning web application that predicts customer churn probability usin
 
 ## 🚀 Quick Start
 
-```bash
-# Navigate to project
-cd /home/aditya/Documents/Aditya-Backup/churn-prediction
 
 # Activate virtual environment & run
 source .venv/bin/activate
@@ -52,26 +49,6 @@ churn-prediction/
 }
 ```
 
-## 🛠️ API Endpoints
-
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/` | GET | Web UI homepage |
-| `/predict` | POST | Make prediction |
-| `/api/predict` | POST | Alternative API endpoint |
-
-### Example cURL Request
-
-```bash
-curl -X POST http://localhost:9696/predict \
-  -H "Content-Type: application/json" \
-  -d '{
-    "contract": "month-to-month",
-    "tenure": 1,
-    "monthlycharges": 29.85
-  }'
-```
-
 ## � Tech Stack
 
 - **Backend**: Flask (Python)
@@ -85,28 +62,4 @@ curl -X POST http://localhost:9696/predict \
 - **AUC Score**: 0.88
 - **Training**: K-fold cross-validation (5 folds)
 
-## 🐛 Troubleshooting
 
-**Port already in use?**
-```bash
-# Kill existing process on port 9696
-lsof -i :9696
-kill -9 <PID>
-```
-
-**Missing files?**
-- Verify `templates/index.html` exists
-- Check `static/style.css` and `static/script.js`
-- Ensure `model_C=1.0.bin` is present
-
-## 📚 Documentation
-
-- **Full Guide**: See `WEB_UI_GUIDE.md`
-- **Model Training**: See `train.py`
-- **Visual Overview**: See `PROJECT_SUMMARY.txt`
-
-## ✅ Status
-
-**Production Ready** ✓
-
-All tests passed. Ready to deploy!
