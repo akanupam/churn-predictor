@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Churn Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>📊 Churn Prediction System</h1>
+                <p>Predict customer churn probability with machine learning</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Form Section -->
+            <div class="form-section">
+                <h2>Customer Information</h2>
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-group">
+                        <label for="contract">Contract Type *</label>
+                        <select id="contract" name="contract" required>
+                            <option value="">-- Select Contract Type --</option>
+                            <option value="month-to-month">Month-to-Month</option>
+                            <option value="one_year">One Year</option>
+                            <option value="two_year">Two Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tenure">Tenure (Months) *</label>
+                        <input type="number" id="tenure" name="tenure" min="0" max="72" placeholder="0-72" required>
+                        <small>How many months has the customer been with us?</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monthlycharges">Monthly Charges ($) *</label>
+                        <input type="number" id="monthlycharges" name="monthlycharges" step="0.01" min="0" placeholder="e.g., 45.50" required>
+                        <small>Monthly service charges</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="totalcharges">Total Charges ($)</label>
+                        <input type="number" id="totalcharges" name="totalcharges" step="0.01" min="0" placeholder="Optional">
+                        <small>Total charges to date (auto-calculated if empty)</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Predict Churn</span>
+                        <span class="btn-loader" style="display: none;">
+                            <span class="spinner"></span> Predicting...
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Prediction Results</h2>
+                <div class="results-container">
+                    <!-- Churn Status -->
+                    <div class="result-card" id="resultCard">
+                        <div class="result-status">
+                            <div class="status-indicator" id="statusIndicator"></div>
+                            <div class="status-text">
+                                <h3 id="statusTitle">Loading...</h3>
+                                <p id="statusMessage"></p>
+                            </div>
+                        </div>
+
+                        <!-- Probability Gauge -->
+                        <div class="probability-section">
+                            <div class="gauge-container">
+                                <svg viewBox="0 0 200 120" class="gauge">
+                                    <!-- Gauge background -->
+                                    <path d="M 30 100 A 70 70 0 0 1 170 100" class="gauge-bg"></path>
+                                    <!-- Gauge fill -->
+                                    <path id="gaugeFill" d="M 30 100 A 70 70 0 0 1 170 100" class="gauge-fill"></path>
+                                </svg>
+                                <div class="gauge-text">
+                                    <div class="gauge-percentage" id="gaugePercentage">0%</div>
+                                    <div class="gauge-label">Churn Probability</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Details -->
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Prediction:</span>
+                                <span class="detail-value" id="predictionValue">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Probability:</span>
+                                <span class="detail-value" id="probabilityValue">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Risk Level:</span>
+                                <span class="detail-value" id="riskLevel">--</span>
+                            </div>
+                        </div>
+
+                        <!-- Recommendation -->
+                        <div class="recommendation" id="recommendation"></div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    Make Another Prediction
+                </button>
+            </div>
+
+            <!-- Info Section -->
+            <div class="info-section">
+                <h3>ℹ️ How It Works</h3>
+                <ul>
+                    <li><strong>Contract Type:</strong> Customers with month-to-month contracts tend to have higher churn risk</li>
+                    <li><strong>Tenure:</strong> Longer customer relationships correlate with lower churn</li>
+                    <li><strong>Monthly Charges:</strong> Higher charges may influence churn probability</li>
+                    <li><strong>Threshold:</strong> Probability ≥ 50% indicates likely churn</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2025 Churn Prediction System | Powered by Machine Learning</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
